@@ -187,8 +187,42 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
     letter-spacing: var(--tracking-normal);
+  }
+
+  html {
+    /* Scroll mulus saat klik anchor link (#fitur, #harga, dst.) */
+    scroll-behavior: smooth;
+    /* Navbar sticky ~72px — agar section tidak tertutup saat di-scroll ke sana */
+    scroll-padding-top: 80px;
+  }
+
+
+}
+
+/* Mencegah iOS Safari auto-zoom saat tap input (font-size < 16px memicu zoom).
+   Harus di luar @layer agar tidak dikalahkan Tailwind utilities. */
+@media (max-width: 768px) {
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Cursor blink untuk typewriter H1 di Hero */
+@keyframes cursorBlink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
   }
 }
